@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Plataforma de Gesti&oacute;n de Auditor&iacute;as | INDUSECC</title>
+  <link rel="icon" href="Favicon-auditoria.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+
+<body>
+  <div id="capture-guard" class="capture-guard" aria-hidden="true">
+    <i class="fa-solid fa-eye-slash"></i>
+    <p>Contenido oculto por seguridad. Vuelve a esta pestaña para continuar.</p>
+  </div>
+  <section id="app-splash" class="app-splash" aria-hidden="false">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="splash-card">
+      <img src="Favicon-auditoria.png" alt="Logo INDUSECC" class="splash-logo" />
+      <p class="splash-brand">INDUSECC</p>
+      <h2>Cargando plataforma de auditoría</h2>
+      <p class="splash-copy">Inicializando módulos, normas y panel operativo móvil.</p>
+      <div class="splash-track" role="progressbar" aria-label="Cargando aplicación">
+        <span id="splash-progress-fill"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="iso-onboarding" class="onboarding hidden" aria-hidden="true">
+    <div class="onboarding-card">
+      <div class="onboarding-hero">
+        <div class="onboarding-hero-copy">
+          <div class="hero-brand">
+            <img src="Favicon-auditoria.png" alt="Logo INDUSECC" class="hero-logo" />
+          </div>
+          <div class="onboarding-title-copy">
+            <p class="eyebrow">INDUSECC · ESPACIO DE AUDITOR&Iacute;A</p>
+            <h1>Elige el marco. Nosotros ordenamos el trabajo.</h1>
+            <p class="subtitle">Comienza con la norma correcta y avanza punto por punto con evidencia, trazabilidad y orientaci&oacute;n clara.</p>
+          </div>
+        </div>
+        <div class="onboarding-steps" aria-label="Flujo de auditoría">
+          <span class="active"><b>1</b> Selecciona la norma</span>
+          <span><b>2</b> Documenta evidencia</span>
+          <span><b>3</b> Exporta el informe</span>
+        </div>
+      </div>
+
+      <div class="onboarding-layout">
+        <div class="onboarding-selection">
+          <label class="onboarding-search" for="framework-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="framework-search" type="search" placeholder="Buscar marco normativo..." />
+          </label>
+          <div id="framework-tabs" class="framework-tabs" aria-label="Filtro de marcos normativos"></div>
+          <div id="iso-options" class="iso-grid"></div>
+        </div>
+
+        <aside class="onboarding-preview">
+          <p class="preview-kicker">Tu auditor&iacute;a</p>
+          <article id="onboarding-iso-detail" class="iso-detail-card iso-detail-card-onboarding"></article>
+          <div class="onboarding-ready-note">
+            <i class="fa-solid fa-shield-check"></i>
+            <p><strong>Todo queda guardado.</strong><span>Podr&aacute;s continuar donde te quedaste, adjuntar evidencia y medir el avance en tiempo real.</span></p>
+          </div>
+          <div class="onboarding-preview-actions">
+            <button id="start-audit" class="fab-start" type="button" disabled>
+              Comenzar auditor&iacute;a
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="onboarding-actions">
+        <button id="open-tutorial-onboarding" class="btn btn-secondary"><i class="fa-solid fa-circle-info"></i> Mini tutorial</button>
+        <span class="onboarding-hint">Selecciona una ISO para activar la auditor&iacute;a.</span>
+      </div>
+    </div>
+    <nav class="mobile-bottom-nav" aria-label="Navegaci&oacute;n principal">
+      <button type="button" class="active" aria-current="page"><i class="fa-solid fa-grid-2"></i><span>Marcos Normativos</span></button>
+      <button type="button"><i class="fa-solid fa-clipboard-check"></i><span>Mi Auditor&iacute;a</span></button>
+      <button type="button"><i class="fa-solid fa-file-lines"></i><span>Informes</span></button>
+      <button type="button"><i class="fa-solid fa-user"></i><span>Perfil</span></button>
+    </nav>
+  </section>
+
+  <main id="app" class="app hidden" aria-hidden="true">
+    <header class="mobile-appbar" aria-label="Barra principal móvil">
+      <button id="mobile-menu-toggle" class="mobile-appbar-btn" type="button" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="mobile-appbar-title">
+        <span>INDUSECC</span>
+        <strong>Auditor&iacute;a activa</strong>
+      </div>
+      <div class="mobile-appbar-actions">
+        <button id="mobile-open-tutorial" class="mobile-appbar-btn" type="button" aria-label="Abrir guía de uso">
+          <i class="fa-regular fa-circle-question"></i>
+        </button>
+        <button id="mobile-open-profile" class="mobile-avatar-btn" type="button" aria-label="Perfil">
+          CP
+        </button>
+      </div>
+    </header>
+
+    <aside id="mobile-offcanvas" class="mobile-offcanvas hidden" aria-hidden="true">
+      <div class="mobile-offcanvas-head">
+        <p class="eyebrow">Centro de Navegación</p>
+        <h3>Acceso Rápido</h3>
+      </div>
+      <div class="mobile-offcanvas-grid">
+        <button id="mobile-menu-go-metrics" type="button"><i class="fa-solid fa-gauge-high"></i> Indicadores</button>
+        <button id="mobile-menu-go-checklist" type="button"><i class="fa-solid fa-list-check"></i> Checklist</button>
+        <button id="mobile-menu-export" type="button"><i class="fa-solid fa-file-export"></i> Exportar</button>
+        <button id="mobile-menu-view-exports" type="button"><i class="fa-solid fa-box-archive"></i> Mis exportaciones</button>
+        <button id="mobile-menu-clear" type="button"><i class="fa-solid fa-trash-can"></i> Borrar Todo</button>
+      </div>
+      <div class="mobile-offcanvas-actions">
+        <button id="mobile-menu-tutorial" class="btn btn-secondary" type="button"><i class="fa-solid fa-book-open"></i> Tutorial</button>
+        <button id="mobile-menu-change-iso" class="btn btn-secondary" type="button"><i class="fa-solid fa-repeat"></i> Cambiar ISO</button>
+      </div>
+    </aside>
+    <div id="mobile-offcanvas-overlay" class="mobile-offcanvas-overlay hidden" aria-hidden="true"></div>
+
+    <section class="audit-command-bar" aria-label="Estado de la auditoría">
+      <div class="command-context">
+        <span class="command-eyebrow">Auditor&iacute;a activa</span>
+        <strong id="command-iso-label">ISO seleccionada</strong>
+      </div>
+      <div class="command-progress" aria-live="polite">
+        <div class="command-progress-ring" id="command-progress-ring"><strong id="command-progress-value">0%</strong></div>
+        <div>
+          <span id="command-progress-copy">0 de 0 puntos evaluados</span>
+          <strong id="command-next-step">Comienza por el primer requisito</strong>
+        </div>
+      </div>
+      <button id="command-continue" class="btn btn-primary command-continue" type="button">
+        Continuar auditor&iacute;a <i class="fa-solid fa-arrow-down"></i>
+      </button>
+    </section>
+
+    <section class="panel audit-meta-panel">
+      <div class="panel-section-heading">
+        <div>
+          <span class="section-kicker">Identificaci&oacute;n del expediente</span>
+          <h2>Datos de la auditor&iacute;a</h2>
+        </div>
+        <p>Esta informaci&oacute;n aparecer&aacute; en el informe final.</p>
+      </div>
+      <div class="audit-meta-grid">
+        <label>OBJETIVO DE LA AUDITOR&Iacute;A
+          <textarea id="audit-objective" rows="2" placeholder="Ej. Verificar la conformidad del SGC con ISO 9001:2015 y su implementaci&oacute;n eficaz."></textarea>
+        </label>
+        <label>CRITERIO DE AUDITOR&Iacute;A
+          <textarea id="audit-criteria" rows="2" placeholder="Ej. ISO 9001:2015, manual de calidad, procedimientos internos y requisitos contractuales aplicables."></textarea>
+        </label>
+        <label>NOMBRE DEL PROYECTO / EMPRESA
+          <input type="text" id="project-name" placeholder="Ej. Haften S.A. de C.V." />
+        </label>
+        <label>EQUIPO AUDITOR
+          <input type="text" id="auditor-name" placeholder="Ej. Juan P&eacute;rez" />
+        </label>
+        <label>FECHA DE AUDITOR&Iacute;A
+          <input type="text" id="audit-date" placeholder="DD/MM/AAAA" />
+        </label>
+        <label>VERSI&Oacute;N DEL DOCUMENTO
+          <input type="text" id="doc-version" placeholder="1.0" />
+        </label>
+      </div>
+      <div class="global-progress-wrap">
+        <div class="global-progress-head">
+          <span>Progreso Global de la Auditor&iacute;a</span>
+          <strong id="global-progress-label">0% completado (0/0 puntos)</strong>
+        </div>
+        <div class="global-progress-track">
+          <div id="global-progress-fill" class="global-progress-fill"></div>
+        </div>
+      </div>
+      <div class="version-table-wrap">
+        <table class="version-table">
+          <thead>
+            <tr>
+              <th>Versi&oacute;n</th>
+              <th>Fecha</th>
+              <th>Autor</th>
+              <th>Descripci&oacute;n de Cambios</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" data-history-row="0" data-history-field="version" placeholder="1.0" /></td>
+              <td><input type="text" data-history-row="0" data-history-field="date" placeholder="DD/MM/AAAA" /></td>
+              <td><input type="text" data-history-row="0" data-history-field="author" placeholder="Nombre" /></td>
+              <td><input type="text" data-history-row="0" data-history-field="description" placeholder="Descripci&oacute;n..." /></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-history-row="1" data-history-field="version" /></td>
+              <td><input type="text" data-history-row="1" data-history-field="date" /></td>
+              <td><input type="text" data-history-row="1" data-history-field="author" /></td>
+              <td><input type="text" data-history-row="1" data-history-field="description" /></td>
+            </tr>
+            <tr>
+              <td><input type="text" data-history-row="2" data-history-field="version" /></td>
+              <td><input type="text" data-history-row="2" data-history-field="date" /></td>
+              <td><input type="text" data-history-row="2" data-history-field="author" /></td>
+              <td><input type="text" data-history-row="2" data-history-field="description" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel project-panel" id="project-panel">
+        <div class="sidebar-brand">
+          <img src="Favicon-auditoria.png" alt="Logo INDUSECC" class="brand-logo" />
+          <div>
+            <p class="eyebrow">INDUSECC</p>
+            <h2>Panel de auditor&iacute;a</h2>
+            <span id="active-iso" class="iso-chip">ISO 9001</span>
+          </div>
+          <button id="toggle-project-panel" type="button" class="panel-collapse-toggle" aria-expanded="true" aria-controls="project-panel-body" title="Ocultar panel"><i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+
+        <div id="project-panel-body" class="project-panel-body">
+
+        <div class="sidebar-actions">
+          <button id="open-nora-panel" class="sidebar-action-featured"><i class="fa-solid fa-sparkles"></i><span><strong>Consultar a NORA</strong><small>Orientaci&oacute;n sobre el punto actual</small></span></button>
+          <button id="open-exports-panel" class="sidebar-action"><i class="fa-solid fa-box-archive"></i><span>Informes guardados</span></button>
+          <button id="open-tutorial-app" class="sidebar-action"><i class="fa-solid fa-compass"></i><span>Gu&iacute;a de uso</span></button>
+          <button id="change-iso" class="sidebar-action"><i class="fa-solid fa-repeat"></i><span>Cambiar norma</span></button>
+        </div>
+
+        <div class="user-account-card">
+          <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
+          <div><small>Sesi&oacute;n activa</small><span id="session-user" class="session-user"></span></div>
+          <div class="user-account-actions">
+            <a id="open-admin-panel" class="hidden" href="admin.html"><i class="fa-solid fa-user-shield"></i> Administrar</a>
+            <button id="logout-app" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</button>
+          </div>
+        </div>
+
+        <div class="panel-section-heading compact">
+          <div>
+            <span class="section-kicker">Contexto de trabajo</span>
+            <h3>Ficha operativa</h3>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>Sitio auditado
+            <input type="text" id="audit-site" placeholder="Planta, sede o unidad" />
+          </label>
+          <label>Representante auditado
+            <input type="text" id="audited-rep" placeholder="Nombre del representante" />
+          </label>
+          <label class="full">Alcance de la auditor&iacute;a
+            <textarea id="audit-scope" rows="3" placeholder="Alcance, procesos, limitaciones y objetivos."></textarea>
+          </label>
+        </div>
+
+        <div class="metrics" id="metrics"></div>
+
+        <div class="panel-actions">
+          <button id="export-pdf" class="btn btn-primary"><i class="fa-solid fa-file-arrow-down"></i> Generar informe PDF</button>
+          <button id="clear-project" class="btn btn-danger btn-quiet"><i class="fa-solid fa-box-archive"></i> Cerrar y crear otra auditor&iacute;a</button>
+        </div>
+        </div>
+      </aside>
+
+      <section class="panel checklist-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker">Mesa de trabajo</span>
+            <h3>Revisi&oacute;n de requisitos</h3>
+          </div>
+          <p id="iso-updated-note" class="muted"></p>
+        </div>
+
+        <section class="iso-detail-module">
+          <div class="iso-detail-header">
+            <label for="iso-quick-select">Est&aacute;ndar ISO Activo</label>
+            <select id="iso-quick-select" aria-label="Seleccionar norma ISO"></select>
+          </div>
+          <article id="iso-detail-card" class="iso-detail-card"></article>
+        </section>
+
+        <div class="panel-tools">
+          <div class="filter-heading">
+            <div>
+              <strong>Encuentra el siguiente punto</strong>
+              <span id="filter-result-count" aria-live="polite">Mostrando todos los requisitos</span>
+            </div>
+            <button id="clear-checklist-filters" type="button"><i class="fa-solid fa-rotate-left"></i> Limpiar filtros</button>
+          </div>
+          <label class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="clause-search" type="search" placeholder="Buscar por requisito, evidencia o palabra clave" />
+          </label>
+          <div class="quick-filters" aria-label="Filtros de checklist">
+            <label class="quick-filter-field" for="status-filter">
+              Estado
+              <select id="status-filter">
+                <option value="all">Todas</option>
+                <option value="evaluadas">Evaluadas</option>
+                <option value="sin_evaluar">Sin evaluar</option>
+              </select>
+            </label>
+            <label class="quick-filter-field" for="risk-filter">
+              Nivel de riesgo
+              <select id="risk-filter">
+                <option value="all">Todos</option>
+                <option value="bajo">Bajo</option>
+                <option value="medio">Medio</option>
+                <option value="alto">Alto</option>
+                <option value="critico">Cr&iacute;tico</option>
+              </select>
+            </label>
+          </div>
+          <div id="section-tabs" class="section-tabs"></div>
+        </div>
+
+        <div id="checklist-root" class="checklist-root"></div>
+
+        <section id="signature-panel" class="signature-panel">
+          <div class="signature-head">
+            <h4>Firma del Equipo Auditor</h4>
+            <p>Firma en pantalla o sube un archivo de firma oficial.</p>
+          </div>
+          <div class="signature-layout">
+            <div class="signature-canvas-col">
+              <label for="signature-canvas">Firma en lienzo</label>
+              <canvas id="signature-canvas" width="960" height="280"></canvas>
+              <div class="signature-actions">
+                <button id="clear-signature" class="btn btn-secondary" type="button"><i class="fa-solid fa-eraser"></i> Limpiar firma</button>
+              </div>
+            </div>
+            <div class="signature-upload-col">
+              <label class="upload-label signature-upload-label">
+                <i class="fa-solid fa-file-signature"></i> Subir archivo de firma
+                <input id="signature-file" type="file" accept="image/*" />
+              </label>
+              <div id="signature-preview" class="signature-preview">Sin firma cargada.</div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <nav class="mobile-bottom-nav app-bottom-nav" aria-label="Navegación de auditoría">
+      <button id="nav-go-frameworks" type="button"><i class="fa-solid fa-grid-2"></i><span>Marcos Normativos</span></button>
+      <button type="button" class="active" aria-current="page"><i class="fa-solid fa-clipboard-check"></i><span>Mi Auditoría</span></button>
+      <button id="nav-open-reports" type="button"><i class="fa-solid fa-file-lines"></i><span>Informes</span></button>
+      <button id="nav-open-profile" type="button"><i class="fa-solid fa-user"></i><span>Perfil</span></button>
+    </nav>
+
+    <div class="floating-audit-tools" aria-label="Acciones flotantes de auditoría">
+      <button id="floating-export" class="floating-action floating-export" type="button">
+        <i class="fa-solid fa-file-export"></i>
+        Exportar
+      </button>
+      <button id="floating-clear" class="floating-action floating-clear" type="button">
+        <i class="fa-solid fa-trash-can"></i>
+        Borrar todo
+      </button>
+      <div id="floating-progress-bubble" class="floating-progress-bubble" role="status" aria-live="polite">
+        <span id="floating-progress-value">0%</span>
+      </div>
+    </div>
+  </main>
+
+  <section id="camera-modal" class="camera-modal hidden" aria-hidden="true">
+    <div class="camera-card">
+      <h3>Tomar fotograf&iacute;a de evidencia</h3>
+      <video id="camera-video" autoplay playsinline></video>
+      <canvas id="camera-canvas" class="hidden"></canvas>
+      <div class="camera-actions">
+        <button id="capture-photo" class="btn btn-primary">Capturar</button>
+        <button id="cancel-camera" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tutorial-modal" class="tutorial-modal hidden" aria-hidden="true">
+    <div class="tutorial-card">
+      <div class="tutorial-header">
+        <h3><i class="fa-solid fa-graduation-cap"></i> Tutorial paso a paso</h3>
+        <button id="close-tutorial" class="btn btn-secondary"><i class="fa-solid fa-xmark"></i> Cerrar</button>
+      </div>
+      <ol class="tutorial-steps">
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-list-check"></i></span>
+          <div><strong>1. Selecciona una ISO</strong><p>Elige la norma que vas a auditar y presiona <em>Iniciar auditor&iacute;a</em>.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-building"></i></span>
+          <div><strong>2. Completa los datos generales</strong><p>Objetivo y criterio de la auditor&iacute;a, proyecto, equipo auditor, fecha, versi&oacute;n del documento y control de cambios.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+          <div><strong>3. Revisa cada punto del checklist</strong><p>Marca conformidad, nivel de riesgo, hallazgo y categor&iacute;a del hallazgo para cada cl&aacute;usula.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <div><strong>4. Ap&oacute;yate en NORA</strong><p>En cada punto pulsa <em>Ay&uacute;dame a documentarlo</em>: NORA propone estado, categor&iacute;a y redacci&oacute;n del hallazgo con el criterio de la norma. T&uacute; decides si lo aplicas; nunca inventa evidencia.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-paperclip"></i></span>
+          <div><strong>5. Adjunta evidencia objetiva</strong><p>Sube archivos o fotos, pega un enlace verificable o redacta la evidencia directamente en el punto.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-signature"></i></span>
+          <div><strong>6. Firma el reporte</strong><p>Dibuja la firma del equipo auditor en el lienzo o sube un archivo de firma oficial antes de exportar.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-file-export"></i></span>
+          <div><strong>7. Exporta tu PDF</strong><p>Pulsa <em>Exportar PDF</em>: se descarga a tu equipo y, autom&aacute;ticamente, se guarda una copia en <em>Mis exportaciones</em>.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-box-archive"></i></span>
+          <div><strong>8. Consulta y descarga cuando quieras</strong><p>Abre <em>Mis exportaciones</em> (barra lateral o men&uacute; m&oacute;vil) para ver el avance de la auditor&iacute;a y volver a descargar tus PDFs.</p></div>
+        </li>
+        <li>
+          <span class="tutorial-step-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          <div><strong>9. Ojo con el vencimiento</strong><p>Cada archivo guardado se elimina autom&aacute;ticamente 7 d&iacute;as despu&eacute;s de generarse: descarga a tiempo lo que necesites conservar.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="exports-panel-modal" class="tutorial-modal hidden" aria-hidden="true">
+    <div class="tutorial-card exports-panel-card">
+      <div class="tutorial-header">
+        <h3><i class="fa-solid fa-box-archive"></i> Mis exportaciones</h3>
+        <button id="close-exports-panel" class="btn btn-secondary"><i class="fa-solid fa-xmark"></i> Cerrar</button>
+      </div>
+
+      <div class="exports-panel-summary">
+        <span id="exports-completion-badge" class="completion-badge"></span>
+        <p id="exports-progress-note" class="exports-progress-note"></p>
+      </div>
+
+      <div id="exports-list" class="exports-list"></div>
+      <div id="exports-empty" class="empty-state hidden">
+        <i class="fa-solid fa-inbox"></i>
+        <p>A&uacute;n no tienes exportaciones guardadas. Exporta un PDF para verlo aqu&iacute;.</p>
+      </div>
+
+      <p class="exports-retention-note"><i class="fa-solid fa-clock-rotate-left"></i> Por seguridad, cada archivo se elimina autom&aacute;ticamente 7 d&iacute;as despu&eacute;s de guardarse.</p>
+    </div>
+  </section>
+
+  <section id="profile-setup-modal" class="tutorial-modal hidden" aria-hidden="true">
+    <form id="profile-setup-form" class="tutorial-card profile-setup-card" novalidate>
+      <div class="tutorial-header">
+        <h3><i class="fa-solid fa-id-card"></i> Completa tus datos</h3>
+      </div>
+      <p class="profile-setup-copy">Es tu primer acceso a la plataforma. Guarda tus datos de contacto para que el sistema los tenga en tu perfil.</p>
+      <div class="profile-setup-grid">
+        <label>Nombre completo
+          <input id="setup-full-name" type="text" autocomplete="name" placeholder="Nombre y apellidos" required>
+        </label>
+        <label>Teléfono
+          <input id="setup-phone" type="tel" autocomplete="tel" placeholder="10 dígitos">
+        </label>
+        <label class="profile-setup-full">Área o puesto
+          <input id="setup-department" type="text" autocomplete="organization-title" placeholder="Ej. Calidad, Producción, Dirección">
+        </label>
+      </div>
+      <p id="profile-setup-feedback" class="profile-setup-feedback" aria-live="polite"></p>
+      <div class="tutorial-header profile-setup-actions">
+        <button id="profile-setup-skip" class="btn btn-secondary" type="button">Completar después</button>
+        <button id="profile-setup-submit" class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Guardar y continuar</button>
+      </div>
+    </form>
+  </section>
+
+  <button id="nora-toggle" class="nora-toggle" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="nora-toggle-mark"><i class="fa-solid fa-sparkles"></i></span>
+    <span><strong>NORA</strong><small>Asistente de auditor&iacute;a</small></span>
+  </button>
+
+  <aside id="nora-panel" class="nora-panel hidden" aria-hidden="true" aria-label="Asistente NORA">
+    <div class="nora-panel-head">
+      <div class="nora-identity">
+        <span class="nora-avatar"><i class="fa-solid fa-sparkles"></i></span>
+        <div>
+          <h3>NORA</h3>
+          <p id="nora-mode" class="nora-mode">Asistente de auditor&iacute;a</p>
+        </div>
+      </div>
+      <button id="close-nora-panel" class="nora-close" type="button" aria-label="Cerrar NORA"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="nora-context" class="nora-context"><i class="fa-solid fa-chart-line"></i><span>Preparando el contexto de tu auditor&iacute;a…</span></div>
+
+    <div class="nora-quick-prompts" aria-label="Sugerencias de NORA">
+      <button type="button" class="nora-prompt-chip" data-nora-prompt="Resume mi avance y dime qué debería atender ahora."><i class="fa-solid fa-route"></i> Qu&eacute; sigue</button>
+      <button type="button" class="nora-prompt-chip" data-nora-prompt="Detecta qué información o evidencia me falta en la auditoría."><i class="fa-solid fa-magnifying-glass-chart"></i> Revisar pendientes</button>
+      <button type="button" class="nora-prompt-chip" data-nora-prompt="Ayúdame a redactar un hallazgo claro para el requisito que estoy revisando."><i class="fa-solid fa-pen-nib"></i> Redactar hallazgo</button>
+    </div>
+
+    <div id="nora-messages" class="nora-messages" aria-live="polite"></div>
+
+    <form id="nora-form" class="nora-form" novalidate>
+      <label class="nora-form-label" for="nora-input">¿Qu&eacute; necesitas resolver?</label>
+      <div class="nora-composer">
+        <textarea id="nora-input" rows="3" placeholder="Ej. Revisa el punto 4.1 y ayúdame a redactar el hallazgo"></textarea>
+        <span>NORA usa la norma, el requisito y tu avance como contexto.</span>
+      </div>
+      <div class="nora-form-actions">
+        <button id="nora-send" class="btn btn-primary" type="submit">Enviar a NORA <i class="fa-solid fa-arrow-up"></i></button>
+      </div>
+    </form>
+  </aside>
+
+  <a class="whatsapp-help" href="https://wa.me/525576290915?text=Hola%2C%20necesito%20ayuda%20con%20la%20plataforma%20de%20auditor%C3%ADas%20INDUSECC." target="_blank" rel="noopener noreferrer" aria-label="Solicitar ayuda por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span><strong>¿Necesitas ayuda?</strong><small>Escr&iacute;benos por WhatsApp</small></span>
+  </a>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/js/demo-supabase.js"></script>
+  <script src="assets/js/iso-library.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

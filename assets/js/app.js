@@ -3634,6 +3634,7 @@
   }
 
   function getRoutes() {
+    if (window.APP_ROUTES) return window.APP_ROUTES;
     return {
       login: 'login.html',
       app: 'index.html'

@@ -16,6 +16,10 @@
     {
       "source": "/administracion",
       "destination": "/admin"
+    },
+    {
+      "source": "/ejemplo",
+      "destination": "/demo"
     }
   ]
 }
